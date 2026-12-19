@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Personal profile card for Deepak Chandra Kalita, Software Engineer." />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>Deepak Chandra Kalita | Software Engineer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f4f7fb;
+        --page-accent: #e4edff;
+        --card: rgba(255, 255, 255, 0.84);
+        --text: #17223b;
+        --muted: #65718a;
+        --line: #dfe6f1;
+        --primary: #315fd4;
+        --primary-strong: #244cad;
+        --primary-soft: #eaf0ff;
+        --active-text: #ffffff;
+        --shadow: 0 20px 55px rgba(46, 69, 111, 0.15);
+      }
+
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --page: #101522;
+        --page-accent: #19284a;
+        --card: rgba(24, 31, 48, 0.9);
+        --text: #f3f6fd;
+        --muted: #acb7cd;
+        --line: #303b52;
+        --primary: #82a7ff;
+        --primary-strong: #afc7ff;
+        --primary-soft: #202f50;
+        --active-text: #101522;
+        --shadow: 0 20px 55px rgba(0, 0, 0, 0.32);
+      }
+
+      * { box-sizing: border-box; }
+
+      html { min-height: 100%; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: clamp(1.25rem, 4vw, 3rem);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 15% 12%, var(--page-accent), transparent 32rem),
+          var(--page);
+        transition: background-color 300ms ease, color 300ms ease;
+      }
+
+      .profile-card {
+        width: min(100%, 38rem);
+        position: relative;
+        overflow: hidden;
+        padding: clamp(1.5rem, 5vw, 3rem);
+        border: 1px solid var(--line);
+        border-radius: 1.5rem;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(14px);
+        animation: card-in 520ms cubic-bezier(.2,.8,.2,1) both;
+        transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+      }
+
+      .profile-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 11rem;
+        height: 11rem;
+        border-radius: 0 0 0 100%;
+        background: var(--primary-soft);
+        opacity: .8;
+        transition: background-color 300ms ease;
+      }
+
+      .topbar, .intro, .content { position: relative; }
+
+      .topbar {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: clamp(1.25rem, 4vw, 2.25rem);
+      }
+
+      .theme-toggle {
+        min-width: 8.5rem;
+        min-height: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        padding: .6rem .85rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        font: inherit;
+        font-size: .875rem;
+        font-weight: 650;
+        cursor: pointer;
+        background: var(--card);
+        background: color-mix(in srgb, var(--card) 85%, var(--page));
+        transition: transform 180ms ease, border-color 250ms ease, background-color 250ms ease, color 250ms ease;
+      }
+
+      .theme-toggle:hover { transform: translateY(-2px); border-color: var(--primary); }
+      .theme-toggle:active { transform: translateY(0) scale(.97); }
+      .theme-toggle:focus-visible, .skill-button:focus-visible, a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+      .theme-icon { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+
+      .intro { display: flex; align-items: center; gap: clamp(1rem, 4vw, 1.5rem); }
+      .avatar {
+        flex: 0 0 auto;
+        width: clamp(4.5rem, 16vw, 5.5rem);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border: 5px solid var(--card);
+        border-radius: 50%;
+        color: white;
+        font-size: clamp(1.25rem, 5vw, 1.7rem);
+        font-weight: 750;
+        letter-spacing: -.06em;
+        background: linear-gradient(135deg, #315fd4, #7c9eff);
+        box-shadow: 0 8px 18px rgba(49, 95, 212, .25);
+        transition: border-color 300ms ease, transform 250ms ease;
+      }
+      .avatar:hover { transform: rotate(-4deg) scale(1.04); }
+
+      h1 { margin: 0; font-size: clamp(1.65rem, 6vw, 2.35rem); line-height: 1.12; letter-spacing: -.045em; }
+      .role { margin: .45rem 0 0; color: var(--primary); font-size: clamp(1rem, 3.5vw, 1.1rem); font-weight: 700; }
+      .content { margin-top: clamp(1.75rem, 5vw, 2.5rem); }
+      .bio {
+        max-width: 100%;
+        margin: 0 0 clamp(1.75rem, 5vw, 2.5rem);
+        color: var(--muted);
+        font-size: clamp(.98rem, 3.4vw, 1.08rem);
+        line-height: 1.65;
+        transition: color 300ms ease;
+      }
+      h2 { margin: 0 0 .85rem; color: var(--muted); font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+
+      .skills { display: flex; flex-wrap: wrap; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+      .skill-button {
+        min-height: 2.55rem;
+        padding: .55rem .8rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--primary-strong);
+        font: inherit;
+        font-size: .9rem;
+        font-weight: 700;
+        cursor: pointer;
+        background: var(--primary-soft);
+        transition: transform 180ms ease, background-color 250ms ease, border-color 250ms ease, color 250ms ease, box-shadow 250ms ease;
+      }
+      .skill-button:hover { transform: translateY(-3px); border-color: var(--primary); }
+      .skill-button:active { transform: translateY(0) scale(.96); }
+      .skill-button[aria-pressed="true"] { border-color: var(--primary); color: var(--active-text); background: var(--primary); box-shadow: 0 7px 16px rgba(49, 95, 212, .25); }
+
+      .project-spotlight {
+        margin-top: 1.25rem;
+        padding: clamp(1rem, 4vw, 1.25rem);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--primary-soft);
+        background: color-mix(in srgb, var(--primary-soft) 62%, var(--card));
+        transition: opacity 180ms ease, transform 180ms ease, background-color 300ms ease, border-color 300ms ease;
+      }
+      .project-spotlight.is-updating { opacity: .2; transform: translateY(5px); }
+      .spotlight-label { margin: 0 0 .4rem; color: var(--primary); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .project-title { margin: 0; font-size: clamp(1.08rem, 4vw, 1.3rem); line-height: 1.25; letter-spacing: -.025em; }
+      .project-description { margin: .55rem 0 .9rem; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+      .project-footer { display: flex; align-items: center; justify-content: space-between; gap: .85rem; flex-wrap: wrap; }
+      .project-tags { display: flex; flex: 1 1 12rem; flex-wrap: wrap; gap: .4rem; }
+      .project-tag { padding: .28rem .52rem; border-radius: .4rem; color: var(--primary-strong); font-size: .75rem; font-weight: 700; background: var(--card); }
+      .repo-link { min-height: 2.5rem; display: inline-flex; align-items: center; gap: .35rem; color: var(--primary-strong); font-size: .85rem; font-weight: 800; text-decoration: none; transition: color 200ms ease, transform 180ms ease; }
+      .repo-link:hover { color: var(--primary); transform: translateX(2px); }
+      .repo-link:active { transform: scale(.97); }
+
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; margin-top: clamp(1.75rem, 5vw, 2.5rem); }
+      .social-link {
+        min-height: 3rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: .55rem;
+        border: 1px solid var(--line);
+        border-radius: .85rem;
+        color: var(--text);
+        text-decoration: none;
+        font-size: .95rem;
+        font-weight: 700;
+        background: transparent;
+        transition: transform 180ms ease, color 250ms ease, background-color 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
+      }
+      .social-link svg { width: 1.1rem; height: 1.1rem; fill: currentColor; }
+      .social-link:hover { transform: translateY(-3px); border-color: var(--primary); color: var(--primary-strong); background: var(--primary-soft); box-shadow: 0 8px 18px rgba(49, 95, 212, .12); }
+      .social-link:active { transform: translateY(0) scale(.97); }
+
+      @keyframes card-in { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+      @media (max-width: 36rem) {
+        .links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .social-link:last-child { grid-column: 1 / -1; }
+      }
+      @media (max-width: 25rem) { .profile-card { border-radius: 1.2rem; } }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main class="profile-card" aria-labelledby="profile-name">
+      <div class="topbar">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="theme-icon" id="theme-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.4A8.5 8.5 0 0 1 9.6 3.2 8.8 8.8 0 1 0 20.8 14.4Z"/></svg>
+          <span id="theme-label">Dark mode</span>
+        </button>
+      </div>
+
+      <section class="intro">
+        <div class="avatar" aria-hidden="true">DK</div>
+        <div>
+          <h1 id="profile-name">Deepak Chandra Kalita</h1>
+          <p class="role">Software Engineer</p>
+        </div>
+      </section>
+
+      <section class="content" aria-labelledby="skills-title">
+        <p class="bio">Software Engineer building responsive web applications and scalable backend services with JavaScript, React.js, and Node.js.</p>
+        <h2 id="skills-title">Technical skills</h2>
+        <ul class="skills" aria-label="Select a skill to view a featured project">
+          <li><button class="skill-button" type="button" data-skill="javascript" aria-pressed="true">JavaScript</button></li>
+          <li><button class="skill-button" type="button" data-skill="react" aria-pressed="false">React.js</button></li>
+          <li><button class="skill-button" type="button" data-skill="node" aria-pressed="false">Node.js</button></li>
+        </ul>
+        <article class="project-spotlight" id="project-spotlight" aria-live="polite">
+          <p class="spotlight-label">Project spotlight</p>
+          <h3 class="project-title" id="project-title">Youtube Backend</h3>
+          <p class="project-description" id="project-description">A robust backend service for a video platform, built to handle core application features through a clean REST API.</p>
+          <div class="project-footer">
+            <div class="project-tags" id="project-tags" aria-label="Project technologies"><span class="project-tag">JavaScript</span><span class="project-tag">Node.js</span><span class="project-tag">Express.js</span></div>
+            <a class="repo-link" id="project-link" href="https://github.com/Deepak-techy/youtube-backend" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </article>
+      </section>
+
+      <nav class="links" aria-label="Professional links">
+        <a class="social-link" href="https://www.linkedin.com/in/deepak-kalita-88aa90252" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 8.1H3.2V21h3.3V8.1ZM4.9 3C3.8 3 3 3.8 3 4.9s.8 1.9 1.9 1.9 1.9-.8 1.9S6 3 4.9 3ZM21 13.6c0-3.9-2.1-5.7-4.8-5.7-2.2 0-3.2 1.2-3.8 2.1V8.1H9.1V21h3.3v-6.4c0-1.7.3-3.3 2.4-3.3 2 0 2.1 1.9 2.1 3.4V21H21v-7.4Z"/></svg>LinkedIn</a>
+        <a class="social-link" href="https://github.com/Deepak-techy" target="_blank" rel="noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.9c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.7-1.3-2.2-.3-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1.1a9.7 9.7 0 0 1 5 0c2-1.4 2.8-1.1 2.8-1.1.5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.8-2.3 4.6-4.6 4.9.4.3.7.9.7 1.8v2.7c0 .3.2.6.7.5A10 10 0 0 0 12 2.2Z"/></svg>GitHub</a>
+        <a class="social-link" href="https://digital-cosmos-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3.1a15.7 15.7 0 0 0-1.2-5 8.1 8.1 0 0 1 4.3 5ZM12 4c.9 1.1 1.7 3.2 1.9 5h-3.8c.2-1.8 1-3.9 1.9-5ZM9.4 6a15.7 15.7 0 0 0-1.2 5H5.1a8.1 8.1 0 0 1 4.3-5ZM5.1 13h3.1a15.7 15.7 0 0 0 1.2 5 8.1 8.1 0 0 1-4.3-5Zm4.9 0h3.8c-.2 1.8-1 3.9-1.9 5-.9-1.1-1.7-3.2-1.9-5Zm4.6 5a15.7 15.7 0 0 0 1.2-5h3.1a8.1 8.1 0 0 1-4.3 5Z"/></svg>Portfolio</a>
+      </nav>
+    </main>
+    <script>
+      (() => {
+        const toggle = document.getElementById('theme-toggle');
+        const label = document.getElementById('theme-label');
+        const icon = document.getElementById('theme-icon');
+        const root = document.documentElement;
+        const storedTheme = localStorage.getItem('theme');
+        const initialTheme = storedTheme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+        function setTheme(theme) {
+          const dark = theme === 'dark';
+          root.dataset.theme = theme;
+          toggle.setAttribute('aria-pressed', String(dark));
+          toggle.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} mode`);
+          label.textContent = dark ? 'Light mode' : 'Dark mode';
+          icon.innerHTML = dark
+            ? '<path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM3.5 4.9a1 1 0 0 1 1.4 0l.7.7a1 1 0 1 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4Zm14.8 14.8a1 1 0 0 1 1.4 0l.7.7a1 1 0 1 1-1.4 1.4l-.7-.7a1 1 0 0 1 0-1.4ZM2 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM4.2 18.4a1 1 0 0 1 1.4 0 1 1 0 0 1 0 1.4l-.7.7a1 1 0 1 1-1.4-1.4l.7-.7Zm14.1-14.1a1 1 0 0 1 1.4 0 1 1 0 0 1 0 1.4l-.7.7a1 1 0 1 1-1.4-1.4l.7-.7Z"/>'
+            : '<path d="M20.8 14.4A8.5 8.5 0 0 1 9.6 3.2 8.8 8.8 0 1 0 20.8 14.4Z"/>';
+          document.querySelector('meta[name="theme-color"]').content = dark ? '#101522' : '#f4f7fb';
+        }
+
+        setTheme(initialTheme);
+        toggle.addEventListener('click', () => {
+          const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('theme', nextTheme);
+          setTheme(nextTheme);
+        });
+
+        const projects = {
+          javascript: {
+            title: 'Youtube Backend',
+            description: 'A robust backend service for a video platform, built to handle core application features through a clean REST API.',
+            tags: ['JavaScript', 'Node.js', 'Express.js'],
+            url: 'https://github.com/Deepak-techy/youtube-backend'
+          },
+          react: {
+            title: 'Digital Cosmos Portfolio',
+            description: 'An immersive portfolio experience that combines polished visual design with a modern, responsive web interface.',
+            tags: ['JavaScript', 'TypeScript', 'React.js'],
+            url: 'https://github.com/Deepak-techy/digital-cosmos-portfolio'
+          },
+          node: {
+            title: 'EduOne - AI Powered All in One Academic Platform',
+            description: 'An academic platform that brings AI-assisted learning tools and backend services together in one place.',
+            tags: ['Node.js', 'Express.js', 'Generative AI'],
+            url: 'https://github.com/Deepak-techy/EduOne'
+          }
+        };
+        const skillButtons = document.querySelectorAll('.skill-button');
+        const spotlight = document.getElementById('project-spotlight');
+        const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let projectUpdateTimer;
+        let spotlightResizeTimer;
+
+        function populateProject(project, container) {
+          container.querySelector('.project-title').textContent = project.title;
+          container.querySelector('.project-description').textContent = project.description;
+          const tags = container.querySelector('.project-tags');
+          tags.replaceChildren(...project.tags.map((tag) => {
+            const tagElement = document.createElement('span');
+            tagElement.className = 'project-tag';
+            tagElement.textContent = tag;
+            return tagElement;
+          }));
+          container.querySelector('.repo-link').href = project.url;
+        }
+
+        function reserveSpotlightHeight() {
+          const width = spotlight.getBoundingClientRect().width;
+          if (!width) return;
+          const heights = Object.values(projects).map((project) => {
+            const preview = spotlight.cloneNode(true);
+            preview.classList.remove('is-updating');
+            preview.setAttribute('aria-hidden', 'true');
+            preview.style.cssText = `position: fixed; top: 0; left: -10000px; width: ${width}px; min-height: 0; height: auto; visibility: hidden; pointer-events: none;`;
+            populateProject(project, preview);
+            document.body.append(preview);
+            const height = preview.getBoundingClientRect().height;
+            preview.remove();
+            return height;
+          });
+          spotlight.style.minHeight = `${Math.ceil(Math.max(...heights))}px`;
+        }
+
+        function updateProject(skill) {
+          const project = projects[skill];
+          window.clearTimeout(projectUpdateTimer);
+          spotlight.classList.add('is-updating');
+          skillButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.skill === skill)));
+          projectUpdateTimer = window.setTimeout(() => {
+            populateProject(project, spotlight);
+            spotlight.classList.remove('is-updating');
+          }, prefersReducedMotion ? 0 : 150);
+        }
+
+        skillButtons.forEach((button) => button.addEventListener('click', () => updateProject(button.dataset.skill)));
+        window.requestAnimationFrame(reserveSpotlightHeight);
+        window.addEventListener('resize', () => {
+          window.clearTimeout(spotlightResizeTimer);
+          spotlightResizeTimer = window.setTimeout(reserveSpotlightHeight, 100);
+        });
+      })();
+    </script>
+  </body>
+</html>
